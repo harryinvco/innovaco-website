@@ -5,7 +5,7 @@ import { Calculator, Heart, Info, MessageCircle, Phone } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { PriceTable } from '@/components/shared/PriceTable'
 import { JsonLd } from '@/components/shared/JsonLd'
-import { generateWhatsAppLink, entryPrice, services } from '@/lib/services'
+import { generateWhatsAppLink, entryPrice, MINIMUM_ORDER, services } from '@/lib/services'
 import { site } from '@/lib/site'
 
 export async function generateMetadata({
@@ -30,7 +30,13 @@ export default async function PricingPage({
   const tc = await getTranslations({ locale, namespace: 'common' })
   const tServices = await getTranslations({ locale, namespace: 'services' })
 
-  const notes = [t('note1'), t('note2'), t('note3'), t('note4')]
+  const notes = [
+    t('note5', { amount: `€${MINIMUM_ORDER}` }),
+    t('note1'),
+    t('note2'),
+    t('note3'),
+    t('note4'),
+  ]
 
   return (
     <>

@@ -13,7 +13,7 @@ import {
   Users,
 } from 'lucide-react'
 import { Button } from '@/components/ui/button'
-import { entryPrice, services } from '@/lib/services'
+import { entryPrice, MINIMUM_ORDER, services } from '@/lib/services'
 import { euro } from '@/lib/price'
 import { site } from '@/lib/site'
 
@@ -32,6 +32,7 @@ const sparkles = [
 export function Hero() {
   const t = useTranslations('homepage.hero')
   const tc = useTranslations('common')
+  const tRoot = useTranslations()
   const locale = useLocale()
 
   const points = [t('point1'), t('point2'), t('point3')]
@@ -203,6 +204,10 @@ export function Hero() {
                 {euro(lowestPrice)}
               </p>
               <p className="text-[11px] text-ink-400">{t('priceAnchorUnit')}</p>
+              {/* The per-unit figure alone would undercut "no hidden charges" */}
+              <p className="mt-1.5 border-t border-ink-100 pt-1.5 text-[10px] font-medium text-ink-400">
+                {tRoot('price.minimumOrder', { amount: euro(MINIMUM_ORDER) })}
+              </p>
             </motion.div>
 
             <motion.div

@@ -32,6 +32,7 @@ import { ServiceIcon } from '@/components/shared/ServiceIcon'
 import {
   calculateEstimate,
   generateWhatsAppLink,
+  MINIMUM_ORDER,
   getService,
   getTier,
   services as serviceData,
@@ -758,6 +759,11 @@ export function BookClient() {
                         </div>
                       </dl>
 
+                      {estimate.belowMinimum && (
+                        <p className="mt-3 rounded-lg bg-crystal-50 px-3 py-2 text-xs leading-relaxed text-crystal-700">
+                          {tQuote('minimumNote', { amount: euro(MINIMUM_ORDER) })}
+                        </p>
+                      )}
                       {estimate.hasOnRequest && (
                         <p className="mt-3 rounded-lg bg-aqua-50 px-3 py-2 text-xs leading-relaxed text-aqua-600">
                           {tQuote('onRequestNote')}

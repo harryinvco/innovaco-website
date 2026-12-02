@@ -24,6 +24,7 @@ import { ServiceIcon } from '@/components/shared/ServiceIcon'
 import {
   calculateEstimate,
   entryPrice,
+  MINIMUM_ORDER,
   generateWhatsAppLink,
   getService,
   getTier,
@@ -458,6 +459,11 @@ export function QuoteClient() {
                         </motion.span>
                       </div>
 
+                      {estimate.belowMinimum && (
+                        <p className="mb-3 rounded-lg bg-crystal-50 px-3 py-2 text-[11px] leading-relaxed text-crystal-700">
+                          {t('minimumNote', { amount: euro(MINIMUM_ORDER) })}
+                        </p>
+                      )}
                       {estimate.hasOnRequest && (
                         <p className="mb-3 rounded-lg bg-aqua-50 px-3 py-2 text-[11px] leading-relaxed text-aqua-600">
                           {t('onRequestNote')}
@@ -559,6 +565,11 @@ export function QuoteClient() {
                     })}
                   </ul>
 
+                  {estimate.belowMinimum && (
+                    <p className="mb-3 rounded-lg bg-crystal-50 px-3 py-2 text-[11px] leading-relaxed text-crystal-700">
+                      {t('minimumNote', { amount: euro(MINIMUM_ORDER) })}
+                    </p>
+                  )}
                   {estimate.hasOnRequest && (
                     <p className="mb-3 rounded-lg bg-aqua-50 px-3 py-2 text-[11px] leading-relaxed text-aqua-600">
                       {t('onRequestNote')}

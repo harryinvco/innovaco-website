@@ -1,5 +1,6 @@
 'use client'
 
+import Image from 'next/image'
 import { useTranslations } from 'next-intl'
 import { Clock, Leaf, Sparkles, Users } from 'lucide-react'
 import { AnimatedItem } from '@/components/shared/AnimatedSection'
@@ -26,11 +27,29 @@ export function TrustSignals() {
       <div className="absolute inset-0 bg-[radial-gradient(circle_at_75%_80%,rgba(110,207,225,0.09),transparent_50%)]" />
 
       <div className="container-page relative">
-        <SectionHeading
-          eyebrow={t('badge')}
-          title={t('title')}
-          subtitle={t('subtitle')}
-        />
+        <div className="grid items-center gap-10 lg:grid-cols-2 lg:gap-14">
+          <AnimatedItem className="order-2 lg:order-1">
+            <div className="relative overflow-hidden rounded-3xl shadow-card-hover">
+              <Image
+                src="/images/technician-sofa-clean.webp"
+                alt={t('photoAlt')}
+                width={1400}
+                height={933}
+                sizes="(max-width: 1024px) 92vw, 45vw"
+                className="aspect-[3/2] w-full object-cover"
+              />
+            </div>
+          </AnimatedItem>
+
+          <div className="order-1 lg:order-2">
+            <SectionHeading
+              align="left"
+              eyebrow={t('badge')}
+              title={t('title')}
+              subtitle={t('subtitle')}
+            />
+          </div>
+        </div>
 
         <div className="mt-12 grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
           {stats.map((stat, i) => {

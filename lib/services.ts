@@ -123,6 +123,12 @@ export const services: ServiceConfig[] = [
   },
 ]
 
+/**
+ * No visit is quoted below this. A single dining chair does not cover getting
+ * the van and the machine to the customer, so small orders round up to it.
+ */
+export const MINIMUM_ORDER = 60
+
 export const featuredServices = services.filter((s) => s.featured)
 
 export function getService(id: string): ServiceConfig | undefined {
@@ -153,6 +159,8 @@ export interface Estimate {
   startingFrom: boolean
   /** At least one line is quoted after inspection and is not in the total */
   hasOnRequest: boolean
+  /** The lines added up to less than MINIMUM_ORDER and were rounded up to it */
+  belowMinimum: boolean
 }
 
 export function calculateEstimate(selections: QuoteSelection[]): Estimate {
@@ -160,6 +168,7 @@ export function calculateEstimate(selections: QuoteSelection[]): Estimate {
   let max = 0
   let startingFrom = false
   let hasOnRequest = false
+  let hasPricedLine = false
 
   for (const sel of selections) {
     const service = getService(sel.serviceId)
@@ -170,11 +179,19 @@ export function calculateEstimate(selections: QuoteSelection[]): Estimate {
       continue
     }
     if (tier.kind === 'from') startingFrom = true
+    hasPricedLine = true
     min += tier.min * sel.quantity
     max += tier.max * sel.quantity
   }
 
-  return { min, max, startingFrom, hasOnRequest }
+  // An all-on-request basket has nothing to apply the minimum to.
+  const belowMinimum = hasPricedLine && min < MINIMUM_ORDER
+  if (belowMinimum) {
+    min = MINIMUM_ORDER
+    max = Math.max(max, MINIMUM_ORDER)
+  }
+
+  return { min, max, startingFrom, hasOnRequest, belowMinimum }
 }
 
 export function generateWhatsAppLink(

@@ -7,16 +7,43 @@ import { AnimatePresence, motion } from 'framer-motion'
 import { SectionHeading } from '@/components/shared/SectionHeading'
 import { cn } from '@/lib/utils'
 
-const gallery = [
+interface GalleryItem {
+  id: string
+  /**
+   * Two separate shots the site labels itself. Only the mattress job was
+   * photographed this way; everything else arrived as a finished composite.
+   */
+  pair?: { before: string; after: string }
+  /** Composites that already carry their own before/after labels baked in */
+  images: string[]
+}
+
+const gallery: GalleryItem[] = [
+  {
+    id: 'sofa',
+    images: [
+      '/images/sofa-grey-before-after.webp',
+      '/images/sofa-beige-before-after.webp',
+      '/images/sofa-pink-before-after.webp',
+    ],
+  },
   {
     id: 'mattress',
-    before: '/images/mattress-before.webp',
-    after: '/images/mattress-after.webp',
-    composite: '/images/mattress-before-after.webp',
+    pair: {
+      before: '/images/mattress-before.webp',
+      after: '/images/mattress-after.webp',
+    },
+    images: ['/images/mattress-before-after.webp'],
   },
-  { id: 'leather', composite: '/images/leather-sofa-before-after.webp' },
-  { id: 'radiator', composite: '/images/radiator-before-after.webp' },
-] as const
+  {
+    id: 'leather',
+    images: [
+      '/images/leather-corner-before-after.webp',
+      '/images/leather-sofa-before-after.webp',
+    ],
+  },
+  { id: 'radiator', images: ['/images/radiator-before-after.webp'] },
+]
 
 export function BeforeAfter() {
   const t = useTranslations('homepage.gallery')
@@ -34,12 +61,11 @@ export function BeforeAfter() {
           subtitle={t('subtitle')}
         />
 
-        {/* Tabs */}
         <div className="mt-10 flex justify-center">
           <div
             role="tablist"
             aria-label={t('title')}
-            className="inline-flex rounded-xl border border-ink-100 bg-white p-1 shadow-sm"
+            className="inline-flex flex-wrap justify-center gap-1 rounded-xl border border-ink-100 bg-white p-1 shadow-sm"
           >
             {gallery.map((item, i) => (
               <button
@@ -48,7 +74,7 @@ export function BeforeAfter() {
                 aria-selected={active === i}
                 onClick={() => setActive(i)}
                 className={cn(
-                  'rounded-lg px-4 py-2.5 text-sm font-medium transition-all duration-200 sm:px-6',
+                  'rounded-lg px-4 py-2.5 text-sm font-medium transition-all duration-200 sm:px-5',
                   active === i
                     ? 'bg-crystal-500 text-white shadow-sm'
                     : 'text-ink-400 hover:text-ink-800'
@@ -68,13 +94,12 @@ export function BeforeAfter() {
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -8 }}
               transition={{ duration: 0.25 }}
-              className="space-y-4"
             >
-              {'before' in current && current.before && current.after && (
-                <div className="grid grid-cols-2 gap-3 sm:gap-4">
+              {current.pair && (
+                <div className="mb-4 grid grid-cols-2 gap-3 sm:gap-4">
                   {[
-                    { src: current.before, label: t('before'), tone: 'bg-ink-900/80' },
-                    { src: current.after, label: t('after'), tone: 'bg-crystal-500' },
+                    { src: current.pair.before, label: t('before'), tone: 'bg-ink-900/80' },
+                    { src: current.pair.after, label: t('after'), tone: 'bg-crystal-500' },
                   ].map((panel) => (
                     <figure
                       key={panel.label}
@@ -102,26 +127,32 @@ export function BeforeAfter() {
                 </div>
               )}
 
-              <div className="overflow-hidden rounded-2xl shadow-card">
-                <Image
-                  src={current.composite}
-                  alt={t(current.id)}
-                  width={960}
-                  height={720}
-                  sizes="(max-width: 768px) 92vw, 768px"
-                  className={cn(
-                    'w-full object-cover',
-                    'before' in current && current.before
-                      ? 'aspect-[16/9]'
-                      : 'aspect-[4/3]'
-                  )}
-                />
+              {/* Columns, not a grid: these composites carry their own
+                  before/after labels, so cropping them to a shared aspect
+                  would cut the labels off. */}
+              <div
+                className={cn(
+                  'gap-4',
+                  current.images.length > 1 && 'sm:columns-2 sm:gap-4'
+                )}
+              >
+                {current.images.map((src) => (
+                  <Image
+                    key={src}
+                    src={src}
+                    alt={t(current.id)}
+                    width={1400}
+                    height={1400}
+                    sizes="(max-width: 640px) 92vw, 380px"
+                    className="mb-4 h-auto w-full break-inside-avoid rounded-2xl shadow-card"
+                  />
+                ))}
               </div>
             </motion.div>
           </AnimatePresence>
         </div>
 
-        <div className="mt-6 flex justify-center gap-2">
+        <div className="mt-2 flex justify-center gap-2">
           {gallery.map((item, i) => (
             <button
               key={item.id}

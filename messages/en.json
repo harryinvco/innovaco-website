@@ -75,7 +75,8 @@
     "onRequestShort": "On request",
     "conditionNote": "depending on condition",
     "startingFrom": "From",
-    "each": "each"
+    "each": "each",
+    "minimumOrder": "{amount} minimum order"
   },
   "homepage": {
     "hero": {
@@ -130,7 +131,8 @@
       "stat3Value": "100%",
       "stat3Label": "Eco-friendly products",
       "stat4Value": "30 min",
-      "stat4Label": "Average reply time"
+      "stat4Label": "Average reply time",
+      "photoAlt": "A Krystallo technician cleaning a sofa with an extraction machine"
     },
     "process": {
       "badge": "How it works",
@@ -153,7 +155,8 @@
       "after": "After",
       "mattress": "Mattresses",
       "leather": "Leather sofas",
-      "radiator": "Radiators"
+      "radiator": "Radiators",
+      "sofa": "Sofas"
     },
     "faq": {
       "badge": "FAQ",
@@ -312,7 +315,8 @@
     "note4": "Get in touch for a better rate on larger quantities or several services together.",
     "ctaTitle": "Not sure what you need?",
     "ctaBody": "Send us a photo on WhatsApp and we'll come back with an exact price the same day.",
-    "calculatorCta": "Work out your total"
+    "calculatorCta": "Work out your total",
+    "note5": "A {amount} minimum order applies per visit. You can combine services to reach it."
   },
   "quote": {
     "pageTitle": "Price calculator",
@@ -337,7 +341,8 @@
     "viewSummary": "View summary",
     "whatsappIntro": "Hello! I'd like a quote for:",
     "whatsappTotal": "Estimated cost",
-    "whatsappOnRequest": "And I'd like an estimate for:"
+    "whatsappOnRequest": "And I'd like an estimate for:",
+    "minimumNote": "A {amount} minimum charge applies per visit, so smaller orders round up to it."
   },
   "book": {
     "pageTitle": "Book an appointment",
