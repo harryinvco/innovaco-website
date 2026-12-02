@@ -9,10 +9,12 @@ import {
   Check,
   MessageCircle,
   Phone,
+  Snowflake,
   Sparkles,
   Users,
 } from 'lucide-react'
 import { Button } from '@/components/ui/button'
+import { useFestiveSeason } from '@/components/shared/useFestiveSeason'
 import { entryPrice, MINIMUM_ORDER, services } from '@/lib/services'
 import { euro } from '@/lib/price'
 import { site } from '@/lib/site'
@@ -34,6 +36,8 @@ export function Hero() {
   const tc = useTranslations('common')
   const tRoot = useTranslations()
   const locale = useLocale()
+  const festive = useFestiveSeason()
+  const Drift = festive ? Snowflake : Sparkles
 
   const points = [t('point1'), t('point2'), t('point3')]
 
@@ -54,7 +58,7 @@ export function Hero() {
           className="absolute hidden text-aqua-400/40 sm:block"
           style={{ top: s.top, left: s.left, right: s.right }}
         >
-          <Sparkles className={s.size} />
+          <Drift className={s.size} />
         </motion.div>
       ))}
 

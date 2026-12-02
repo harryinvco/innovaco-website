@@ -8,6 +8,7 @@ import { site } from '@/lib/site'
 import { Header } from '@/components/layout/Header'
 import { Footer } from '@/components/layout/Footer'
 import { MobileActionBar } from '@/components/layout/MobileActionBar'
+import { Snowfall } from '@/components/shared/Snowfall'
 import { WhatsAppButton } from '@/components/shared/WhatsAppButton'
 import { PageTransition } from '@/components/providers/PageTransition'
 
@@ -90,6 +91,7 @@ export default async function LocaleLayout({
           <Footer />
           <MobileActionBar />
           <WhatsAppButton />
+          <Snowfall />
         </NextIntlClientProvider>
       </body>
     </html>

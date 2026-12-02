@@ -5,8 +5,9 @@ import Image from 'next/image'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { useLocale, useTranslations } from 'next-intl'
-import { Clock, MapPin, Menu, MessageCircle, Phone } from 'lucide-react'
+import { Clock, MapPin, Menu, MessageCircle, Phone, TreePine } from 'lucide-react'
 import { Button } from '@/components/ui/button'
+import { useFestiveSeason } from '@/components/shared/useFestiveSeason'
 import {
   Sheet,
   SheetContent,
@@ -35,6 +36,7 @@ export function Header() {
   const pathname = usePathname()
   const [scrolled, setScrolled] = useState(false)
   const [mobileOpen, setMobileOpen] = useState(false)
+  const festive = useFestiveSeason()
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 12)
@@ -69,6 +71,12 @@ export function Header() {
               <MapPin className="h-3.5 w-3.5 text-aqua-300" aria-hidden />
               {tContact('locationValue')}
             </span>
+            {festive && (
+              <span className="flex items-center gap-1.5 font-medium text-aqua-200">
+                <TreePine className="h-3.5 w-3.5" aria-hidden />
+                {tc('festiveGreeting')}
+              </span>
+            )}
           </div>
           <div className="flex items-center gap-5">
             <a
